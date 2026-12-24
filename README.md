@@ -2,6 +2,16 @@
 
 An independent, English language practice app for the **standard** Professional Cloud Architect exam. The questions are original scenarios aligned with the [official exam guide](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf). They are not actual, leaked, or Google endorsed exam questions.
 
+## This branch: server version with PostgreSQL
+
+The `k3s` branch runs as a small Node.js server and keeps results and the set in progress in PostgreSQL, so every device sees the same data. It is a **single-user** app **without a login**: publish it only behind an access gate (for example Cloudflare Access). The `main` branch remains the static, browser-only version, and its JSON backups can be restored here.
+
+- Configuration: `PGHOST`, `PGUSER`, `PGDATABASE`, `PGPASSWORD`, optional `PORT` (8080). Tables are created at startup.
+- Run: `npm ci && npm run build && npm start`, or build the `Dockerfile`. Health: `/healthz` (process), `/readyz` (database).
+- Database tests: `TEST_DATABASE_URL=postgresql://... npm test` (creates and drops its own database; skipped when unset).
+
+Statements below about browser storage, `npm run dev` and Render describe `main`.
+
 ## Features
 
 - 263 original practice questions across all six exam domains, including 57 case study scenarios and 50 multiple-select questions.
